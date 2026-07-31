@@ -22,8 +22,11 @@ ACCOUNTING_MAX&#xD;
 ACCOUNTING_START&#xD;
 NICKNAME&#xD;
 CONTACT_INFO&#xD;
+ENABLE_METRICS&#xD;
+METRICS_PORT&#xD;
+METRICS_PORT_POLICY&#xD;
 &#xD;
-A few defaults are pre-set, otherwise they are set by the container itself.&#xD;
+A few defaults are pre-set, otherwise they are set by the container itself. Metrics are disabled unless ENABLE_METRICS is set to 1.&#xD;
 &#xD;
 Two manual steps are required, in addition to one highly recommended configuration:&#xD;
 &#xD;
@@ -55,5 +58,7 @@ The port forwarding configuration must be configured at the router.</Overview>
   <Config Name="ACCOUNTING_MAX" Target="ACCOUNTING_MAX" Default="300 GBytes" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="false">320 GBytes</Config>
   <Config Name="RELAY_BANDWIDTH_RATE" Target="RELAY_BANDWIDTH_RATE" Default="512 KBytes" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="false">512 KBytes</Config>
   <Config Name="RELAY_BANDWIDTH_BURST" Target="RELAY_BANDWIDTH_BURST" Default="1024 KBytes" Mode="" Description="" Type="Variable" Display="always" Required="false" Mask="false">1024 KBytes</Config>
+  <Config Name="ENABLE_METRICS" Target="ENABLE_METRICS" Default="0" Mode="" Description="Enables the tor metrics port for monitoring. Off by default." Type="Variable" Display="always" Required="false" Mask="false">0</Config>
+  <Config Name="Metrics Port" Target="9035" Default="9035" Mode="tcp" Description="Only used when ENABLE_METRICS is enabled." Type="Port" Display="always" Required="false" Mask="false">9035</Config>
   <TailscaleStateDir/>
 </Container>
